@@ -1,4 +1,4 @@
 .mark { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; text-decoration: none; white-space: nowrap; }
 .mark > span { display: grid; line-height: 1.1; }
-.mark strong { font-family: var(--font-display); font-size: min(1.375rem, 5.2vw); font-weight: 400; letter-spacing: -0.01em; }
+.mark strong { font-family: var(--font-hedvig), Georgia, serif; font-size: min(1.375rem, 5.2vw); font-weight: 400; letter-spacing: -0.01em; }
 .mark small { font-size: 0.875rem; opacity: 0.78; }

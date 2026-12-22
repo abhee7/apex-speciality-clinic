@@ -2,7 +2,6 @@
 .three { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .three > li { display: grid; }
 .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
-.doctors { display: grid; gap: clamp(4rem, 8vw, 7rem); }
 .voices { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
 .voices > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-lg); }
 .voices h2 + p { margin-block: 1rem 2rem; }

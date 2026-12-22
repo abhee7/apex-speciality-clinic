@@ -561,6 +561,58 @@ task(() => withPage("Header", "fits at every width", {}, async (page) => {
   check("Header", "name, menu and buttons fit from 320 to 1440px", bad.length === 0, bad);
 }));
 
+task(() => withPage("Homepage", "concern finder", {}, async (page) => {
+  await open(page, "/");
+  const group = page.getByRole("group", { name: "What would you like help with?" });
+  const section = page.locator('section[aria-labelledby="finder-title"]');
+  const buttons = group.getByRole("button");
+  const total = await buttons.count();
+  check("Homepage", "finder starts on the first concern", total === 7 && (await buttons.first().getAttribute("aria-pressed")) === "true");
+  // A treatment listed under two concerns may reuse a photo that is already on screen.
+  const early = await section.locator("ul[hidden] img").evaluateAll((l) => {
+    const onPage = new Set([...document.images].filter((i) => i.checkVisibility()).map((i) => i.currentSrc));
+    return l.filter((i) => i.naturalWidth && !onPage.has(i.currentSrc)).map((i) => i.currentSrc);
+  });
+  check("Homepage", "finder doesn't download photos for unselected concerns", early.length === 0, early);
+  const heights = new Set();
+  for (let i = 0; i < total; i++) {
+    const button = buttons.nth(i);
+    const name = await button.innerText();
+    if (i % 2) { await button.focus(); await page.keyboard.press("Enter"); } else await button.click();
+    const list = section.getByRole("list", { name, exact: true });
+    await list.waitFor({ state: "visible", timeout: 2000 }).catch(() => {});
+    const links = await list.locator('a[href^="/treatments/"]').count();
+    const shown = await section.locator("ul").evaluateAll((uls) => uls.filter((u) => getComputedStyle(u).visibility === "visible" && u.getClientRects().length).length);
+    const status = await section.getByRole("status").innerText();
+    heights.add(Math.round((await section.boundingBox()).height));
+    check("Homepage", `finder: "${name}" shows only its treatments`, shown === 1 && links > 0 && status.startsWith(`${links} `) && (await group.locator('[aria-pressed="true"]').innerText()) === name, { shown, links, status });
+    const photos = await list.locator("img").evaluateAll((l) => Promise.all(l.map(async (i) => { i.loading = "eager"; await i.decode().catch(() => {}); return i.naturalWidth ? i.currentSrc : ""; })));
+    check("Homepage", `finder: every "${name}" treatment has its own photo`, photos.length === links && photos.every(Boolean) && new Set(photos).size === links, photos);
+  }
+  check("Homepage", "finder keeps its height, so the page doesn't jump", heights.size === 1, [...heights]);
+  await group.getByRole("button", { name: "Hair fall" }).click();
+  await section.getByRole("link", { name: "GFC hair treatment" }).click();
+  await page.waitForURL("**/treatments/gfc-hair-treatment/", { timeout: 5000 }).catch(() => {});
+  check("Homepage", "finder results open the treatment page", page.url().endsWith("/treatments/gfc-hair-treatment/"), page.url());
+}));
+
+task(() => withPage("Homepage", "treatment photo cards", {}, async (page) => {
+  await open(page, "/");
+  await page.getByRole("link", { name: "Hair and brows", exact: true }).click();
+  await page.waitForURL("**/treatments/#hair", { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(1200);
+  const top = await page.locator("#hair-title").evaluate((h) => h.getBoundingClientRect().top);
+  check("Homepage", "a category card opens that part of the treatments page", top > 60 && top < 500, { url: page.url(), top });
+}));
+
+task(() => withPage("Header", "floating bar", {}, async (page) => {
+  await open(page, "/");
+  await page.evaluate(() => scrollTo({ top: 1500, behavior: "instant" }));
+  await painted(page);
+  const bar = await page.locator("body > header > div").evaluate((e) => { const r = e.getBoundingClientRect(); return { top: r.top, bg: getComputedStyle(e).backgroundColor, hit: e.contains(document.elementFromPoint(r.left + 60, r.top + 30)), beside: !document.querySelector("body > header").contains(document.elementFromPoint(10, r.top + 30)) }; });
+  check("Header", "homepage bar floats, solid, and doesn't block the page beside it", bar.top > 0 && bar.top < 40 && bar.hit && bar.beside && !/, 0\)|transparent/.test(bar.bg), bar);
+}));
+
 // Headings must not land under the sticky bars after a jump.
 for (const [path, nav, width] of [["/treatments/", "Treatment categories", 1440], ["/treatments/", "Treatment categories", 390], [articleRoutes[0], "In this article", 1440], [articleRoutes[0], "In this article", 390]]) {
   task(() => withPage("Anchors", `${path} at ${width}`, { viewport: { width, height: 844 } }, async (page) => {
@@ -707,14 +759,14 @@ task(() => withPage("Layout", "homepage", {}, async (page) => {
   }
 }));
 
-// Text over the homepage photo: hide it, then compare its colour with the pixels behind each line.
-task(() => withPage("Contrast", "photo band", {}, async (page) => {
-  for (const width of [1440, 1024, 768, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    await open(page, "/");
-    const heading = page.getByRole("heading", { name: "Not sure what your skin needs?" });
-    // Load every image first, so nothing moves between measuring the text and the screenshot.
-    await loadImages(page);
+// Text over homepage photos: hide it, then compare its colour with the pixels behind each line.
+const photoHeadings = ["Not sure what your skin needs?", "Laser and energy", "Peels and facials", "Injectables", "Hair and brows", "Moles, warts and scars"];
+for (const width of [1440, 1024, 768, 390]) task(() => withPage("Contrast", `text on photos at ${width}`, { viewport: { width, height: 900 } }, async (page) => {
+  await open(page, "/");
+  // Load every image first, so nothing moves between measuring the text and the screenshot.
+  await loadImages(page);
+  for (const name of photoHeadings) {
+    const heading = page.locator("main").getByRole("heading", { name, exact: true });
     await heading.evaluate((h) => h.scrollIntoView({ block: "center", behavior: "instant" }));
     await page.waitForTimeout(700);
     await page.addStyleTag({ content: "body>header,body>div{visibility:hidden}" });
@@ -750,7 +802,7 @@ task(() => withPage("Contrast", "photo band", {}, async (page) => {
         return { tag: l.tag, need: l.need, ratio: Math.round(ratios[Math.floor(ratios.length * 0.05)] * 100) / 100 };
       });
     }, { png, lines });
-    check("Contrast", `photo band text at ${width}`, worst.length > 0 && worst.every((l) => l.ratio >= l.need), worst.filter((l) => l.ratio < l.need));
+    check("Contrast", `"${name}" on its photo at ${width}`, worst.length > 0 && worst.every((l) => l.ratio >= l.need), worst.filter((l) => l.ratio < l.need));
   }
 }));
 

@@ -137,17 +137,6 @@ export const images = {
     "source": "https://unsplash.com/photos/2LxO1Wef8wQ",
     "license": "Unsplash License"
   },
-  "extraction": {
-    "width": 1800,
-    "height": 1197,
-    "widths": [
-      480,
-      960,
-      1600
-    ],
-    "source": "https://unsplash.com/photos/PqyzuzFiQfY",
-    "license": "Unsplash License"
-  },
   "peel": {
     "width": 1800,
     "height": 1200,
@@ -170,17 +159,6 @@ export const images = {
     "source": "https://unsplash.com/photos/PNdOpC-6q-I",
     "license": "Unsplash License"
   },
-  "arm-serum": {
-    "width": 1800,
-    "height": 2696,
-    "widths": [
-      480,
-      960,
-      1600
-    ],
-    "source": "https://unsplash.com/photos/8BMr4l_2hgY",
-    "license": "Unsplash License"
-  },
   "portrait-calm": {
     "width": 1800,
     "height": 1198,
@@ -190,17 +168,6 @@ export const images = {
       1600
     ],
     "source": "https://unsplash.com/photos/t-5HUPQffgk",
-    "license": "Unsplash License"
-  },
-  "portrait-warm": {
-    "width": 1800,
-    "height": 3200,
-    "widths": [
-      480,
-      960,
-      1600
-    ],
-    "source": "https://unsplash.com/photos/gSHdzsKoZmQ",
     "license": "Unsplash License"
   },
   "waiting-room": {
@@ -236,15 +203,115 @@ export const images = {
     "source": "https://unsplash.com/photos/mISkLiMzypI",
     "license": "Unsplash License"
   },
-  "serum": {
-    "width": 960,
-    "height": 640,
+  "carbon-mask": {
+    "width": 990,
+    "height": 1152,
     "widths": [
       480,
-      960
+      960,
+      990
     ],
-    "source": "https://stocksnap.io/photo/K1I6IIHM5M",
-    "license": "CC0 1.0"
+    "source": "https://unsplash.com/photos/yooU2TAGiSQ",
+    "license": "Unsplash License"
+  },
+  "laser-handpiece": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/IgAa6frsVyQ",
+    "license": "Unsplash License"
+  },
+  "needling-pen": {
+    "width": 1800,
+    "height": 1512,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/QLbNv_grJuo",
+    "license": "Unsplash License"
+  },
+  "facial-device": {
+    "width": 1800,
+    "height": 2700,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/U-HHwh8U9Mk",
+    "license": "Unsplash License"
+  },
+  "lip-filler": {
+    "width": 1800,
+    "height": 1242,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/1rEpbWlm7dA",
+    "license": "Unsplash License"
+  },
+  "cheek-injection": {
+    "width": 1800,
+    "height": 2700,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/y37xruRmhcQ",
+    "license": "Unsplash License"
+  },
+  "drip-line": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/lZifbvzxeVE",
+    "license": "Unsplash License"
+  },
+  "brow-closeup": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/FXdBwvIJWq4",
+    "license": "Unsplash License"
+  },
+  "neck-spots": {
+    "width": 1620,
+    "height": 1188,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/5KY5LP_zc44",
+    "license": "Unsplash License"
+  },
+  "syringe": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "source": "https://unsplash.com/photos/2rrsfMN4hn8",
+    "license": "Unsplash License"
   },
   "cream": {
     "width": 960,

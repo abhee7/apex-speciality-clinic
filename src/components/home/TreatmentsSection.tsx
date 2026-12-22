@@ -1,22 +1,38 @@
 import Link from "next/link";
-import { featuredTreatments, treatments } from "@/data/treatments";
+import type { ImageName } from "@/data/images";
+import { categories, treatments, type TreatmentCategory } from "@/data/treatments";
 import { Icon } from "../Icon";
+import { Photo } from "../Photo";
 import { SectionHeading } from "../SectionHeading";
-import { TreatmentCard } from "../TreatmentCard";
 import styles from "./TreatmentsSection.module.css";
 
+const covers: Record<TreatmentCategory, ImageName> = {
+  laser: "laser-chin",
+  skin: "peel",
+  injectables: "facial-exam",
+  hair: "scalp-treatment",
+  lesions: "skin-check",
+};
+
+/** One photo card per treatment category, with the text on the photo. */
 export function TreatmentsSection() {
   return (
-    <section className="section tint" aria-labelledby="treatments-title">
+    <section className="section" aria-labelledby="treatments-title">
       <div className="container">
-        <SectionHeading id="treatments-title" title="What can we help with?" text="See what each treatment involves, how to prepare and how long results last." />
+        <SectionHeading id="treatments-title" title="Treatments, explained before you book" text="See what each one involves, how to prepare and how long results last." />
         <ul className={styles.grid}>
-          {featuredTreatments.map((t) => <li key={t.slug}><TreatmentCard treatment={t} /></li>)}
-          <li>
-            <Link href="/treatments" className={styles.all}>
-              <span>Browse all {treatments.length} treatments</span>
-              <span className={styles.disc}><Icon name="arrow" size={24} /></span>
-            </Link>
+          {categories.map((c) => (
+            <li key={c.id} className={styles.card} data-reveal>
+              <Photo name={covers[c.id]} alt="" sizes="(max-width: 699px) 92vw, 50vw" />
+              <div>
+                <h3><Link href={`/treatments#${c.id}`}>{c.name}</Link></h3>
+                <p>{treatments.filter((t) => t.category === c.id).map((t) => t.name).join(", ")}</p>
+              </div>
+            </li>
+          ))}
+          <li className={styles.all} data-reveal>
+            <h3><Link href="/treatments">See all {treatments.length} treatments</Link></h3>
+            <span><Icon name="arrow" size={26} /></span>
           </li>
         </ul>
       </div>

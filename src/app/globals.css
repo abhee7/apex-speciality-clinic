@@ -56,6 +56,24 @@
   --header-h: 5rem;
 }
 
+/* New look, used by any page that contains data-look="next" (the homepage for now).
+   To use it everywhere, move these values into :root above. */
+:root:has([data-look="next"]) {
+  --font-display: var(--font-figtree), "Segoe UI", system-ui, sans-serif;
+  --h1: clamp(2.75rem, 1.5rem + 4.1vw, 5rem);
+  --h2: clamp(2.125rem, 1.5rem + 2.3vw, 3.5rem);
+  --bg: #ffffff;
+  --bg-tint: #f6f0ee;
+  --radius: 1.125rem;
+  --radius-lg: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+  --header-h: 5.5rem;
+  --edge: clamp(0.5rem, 1vw, 0.875rem);   /* gap between panels and the window */
+}
+:root:has([data-look="next"]) :is(h1, h2, h3) { letter-spacing: -0.035em; }
+:root:has([data-look="next"]) h3 { font-weight: 500; letter-spacing: -0.02em; }
+/* Coloured sections become rounded panels, inset from the window edge. */
+[data-look="next"] > :is(.tint, .section.dark) { margin-inline: var(--edge); border-radius: var(--radius-lg); }
+
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; }

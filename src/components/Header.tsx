@@ -23,7 +23,8 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+    // The new look has a floating bar. It is only on the homepage for now.
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${pathname === "/" ? styles.floating : ""}`}>
       <div className={`container ${styles.bar}`}>
         <Wordmark />
         <nav className={styles.nav} aria-label="Main">

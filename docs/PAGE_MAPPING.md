@@ -4,7 +4,7 @@ Every route is prerendered to static HTML. URLs end in a slash (`trailingSlash: 
 
 | Route | File in `src/app` | What's on it | Data |
 | --- | --- | --- | --- |
-| `/` | `page.tsx` | Homepage, built from `src/components/home` | all data files |
+| `/` | `page.tsx` | Homepage, built from `src/components/home` | all data files, plus `concerns.ts` for the concern finder |
 | `/about` | `about/page.tsx` | Story placeholder, care principles, spaces, visit steps | `clinic.ts` |
 | `/treatments` | `treatments/page.tsx` | Five categories with a sticky jump menu | `treatments.ts` |
 | `/treatments/[slug]` | `treatments/[slug]/page.tsx` | Guide, sticky facts and booking card, related guides, previous and next | `treatments.ts` |

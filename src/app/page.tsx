@@ -1,17 +1,17 @@
-import { ContactStrip } from "@/components/ContactStrip";
-import { Hero } from "@/components/Hero";
-import { AboutSection } from "@/components/home/AboutSection";
 import { BlogSection } from "@/components/home/BlogSection";
 import { ComparisonSection } from "@/components/home/ComparisonSection";
+import { ConcernFinder } from "@/components/home/ConcernFinder";
 import { ContactSection, LocationSection } from "@/components/home/ContactSection";
 import { DoctorsSection } from "@/components/home/DoctorsSection";
 import { FaqSection } from "@/components/home/FaqSection";
+import { HomeHero } from "@/components/home/HomeHero";
 import { PhotoBand } from "@/components/home/PhotoBand";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { TreatmentsSection } from "@/components/home/TreatmentsSection";
 import { WhySection } from "@/components/home/WhySection";
 import { clinic } from "@/data/clinic";
+import { concerns } from "@/data/concerns";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -22,21 +22,21 @@ export const metadata = pageMetadata({
 
 export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <ContactStrip />
-      <AboutSection />
+    // data-look switches on the new design tokens in globals.css.
+    <div data-look="next">
+      <HomeHero />
+      <ConcernFinder concerns={concerns} />
       <TreatmentsSection />
-      <PhotoBand />
+      <DoctorsSection />
       <WhySection />
       <ProcessSection />
-      <DoctorsSection />
-      <ComparisonSection />
       <TestimonialsSection />
-      <BlogSection />
+      <ComparisonSection />
+      <PhotoBand />
       <FaqSection />
-      <ContactSection />
+      <BlogSection />
       <LocationSection />
-    </>
+      <ContactSection />
+    </div>
   );
 }

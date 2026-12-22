@@ -1,0 +1,19 @@
+/* Sits behind the floating header, inset from the window edge. */
+.hero { position: relative; margin: calc(var(--edge) - var(--header-h)) var(--edge) 0; border-radius: var(--radius-lg); overflow: clip; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: calc(var(--header-h) + 2.25rem); }
+.copy h1 { max-width: 11ch; }
+.copy > p { margin-top: 1.5rem; max-width: 31rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2.25rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; color: var(--on-primary-soft); }
+.facts li { display: flex; align-items: center; gap: 0.6rem; }
+.facts svg { color: var(--accent); }
+
+.art { position: relative; isolation: isolate; width: min(100%, 27rem); aspect-ratio: 1; margin: 0 auto -1rem; }
+.art img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 12%; border-radius: 50%; }
+.art::before { content: ""; position: absolute; z-index: -1; left: -9%; bottom: 13%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
+.art::after { content: ""; position: absolute; inset: 0; translate: 7% -3%; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0.75; pointer-events: none; }
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; align-items: center; min-height: clamp(38rem, 100svh - 8rem, 50rem); padding-block: calc(var(--header-h) + 1rem) 7.5rem; }
+  .art { width: 116%; max-width: 41rem; margin: 0 0 -5rem; }
+}

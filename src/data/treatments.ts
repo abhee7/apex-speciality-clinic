@@ -63,7 +63,7 @@ export const treatments: Treatment[] = [
     name: "Carbon laser",
     category: "laser",
     status: "confirmed",
-    image: "extraction",
+    image: "carbon-mask",
     short: "A carbon layer and laser pass for oily skin, open pores and dullness.",
     intro:
       "Also called a carbon peel or Hollywood peel. A thin layer of liquid carbon settles into the pores, then a Q-switched laser breaks it up, taking oil, dead cells and debris with it.",
@@ -121,7 +121,7 @@ export const treatments: Treatment[] = [
     name: "CO2 laser",
     category: "laser",
     status: "confirmed",
-    image: "portrait-warm",
+    image: "laser-handpiece",
     short: "Resurfacing for scars, lines, stretch marks and uneven texture.",
     intro:
       "A CO2 laser removes fine layers of damaged skin and stimulates new collagen. In fractional mode it treats microscopic columns and leaves healthy skin between them, which helps the area heal faster.",
@@ -151,7 +151,7 @@ export const treatments: Treatment[] = [
     name: "MNRF microneedling",
     category: "laser",
     status: "confirmed",
-    image: "serum",
+    image: "needling-pen",
     short: "Fine needles with radiofrequency heat for scars, pores and laxity.",
     intro:
       "MNRF combines microneedling with radiofrequency energy. Fine needles deliver controlled heat below the surface, which builds collagen, firms the skin and improves its texture.",
@@ -180,7 +180,7 @@ export const treatments: Treatment[] = [
     name: "HIFU skin tightening",
     category: "laser",
     status: "confirmed",
-    image: "portrait-calm",
+    image: "facial-device",
     short: "Focused ultrasound to firm the face, jawline and neck without surgery.",
     intro:
       "High-intensity focused ultrasound (HIFU) sends energy to the deeper support layer of the face, where it stimulates collagen. It works best for mild to moderate looseness.",
@@ -361,7 +361,7 @@ export const treatments: Treatment[] = [
     name: "Dermal fillers",
     category: "injectables",
     status: "confirmed",
-    image: "mirror",
+    image: "lip-filler",
     short: "Gel injections to restore volume, soften folds or shape the lips.",
     intro:
       "Fillers are gels placed under the skin to restore lost volume, smooth folds or refine facial contours. Hyaluronic acid is the most common type, and it can be dissolved if needed.",
@@ -391,7 +391,7 @@ export const treatments: Treatment[] = [
     name: "Skin boosters",
     category: "injectables",
     status: "confirmed",
-    image: "glow",
+    image: "cheek-injection",
     short: "Fine injections for hydration and smoother skin, without added volume.",
     intro:
       "Skin boosters deliver ingredients such as hyaluronic acid into the skin to improve hydration, smoothness and elasticity. Unlike fillers, they don't add volume.",
@@ -419,7 +419,7 @@ export const treatments: Treatment[] = [
     name: "IV glutathione",
     category: "injectables",
     status: "confirmed",
-    image: "hallway",
+    image: "drip-line",
     short: "An antioxidant drip that needs a careful talk about limits and risks.",
     intro:
       "Glutathione is an antioxidant found naturally in the body. Some people ask for it as a drip for pigmentation. Evidence for this is limited, and any effect tends to be modest and temporary, so a full medical discussion comes first.",
@@ -509,7 +509,7 @@ export const treatments: Treatment[] = [
     name: "Microblading",
     category: "hair",
     status: "confirmed",
-    image: "skin-closeup",
+    image: "brow-closeup",
     short: "Fine, hair-like pigment strokes for thin, sparse or uneven eyebrows.",
     intro:
       "Microblading is a semi-permanent cosmetic tattoo for the eyebrows. A handheld tool places pigment in the upper layers of the skin as fine strokes that look like hair.",
@@ -571,7 +571,7 @@ export const treatments: Treatment[] = [
     name: "RF ablation",
     category: "lesions",
     status: "confirmed",
-    image: "cream",
+    image: "neck-spots",
     short: "Precise radiofrequency removal of skin tags, warts and small growths.",
     intro:
       "Radiofrequency (RF) ablation uses heat from a very fine electrode to remove small, harmless growths on the surface of the skin, with little bleeding.",
@@ -601,7 +601,7 @@ export const treatments: Treatment[] = [
     name: "Cryotherapy",
     category: "lesions",
     status: "confirmed",
-    image: "arm-serum",
+    image: "consultation",
     short: "Freezing treatment for warts, skin tags and other small growths.",
     intro:
       "Cryotherapy uses extreme cold, usually liquid nitrogen, to freeze and destroy unwanted tissue. A scab forms and falls off as the skin heals.",
@@ -629,7 +629,7 @@ export const treatments: Treatment[] = [
     name: "Steroid injections",
     category: "lesions",
     status: "confirmed",
-    image: "consultation",
+    image: "syringe",
     short: "Medicine placed directly into keloids, bald patches or inflamed cysts.",
     intro:
       "A corticosteroid called triamcinolone (Kenacort) is injected directly into the affected skin. The medicine works where it is needed, with little effect on the rest of the body.",

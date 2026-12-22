@@ -15,7 +15,7 @@ src/lib          metadata, validation, demo form logic, scroll lock
 | Component | Purpose | Client |
 | --- | --- | --- |
 | `Header`, `MobileNav`, `Footer`, `FloatingActions` | Site shell, WhatsApp button, plus back-to-top from 900px | see files |
-| `Hero`, `home/*` | Homepage sections | mostly no |
+| `home/*` | Homepage sections. `ConcernFinder` shows treatments for a chosen concern, from `data/concerns.ts` | only `ConcernFinder` |
 | `PageHero` | Inner page header with breadcrumb and optional photo | no |
 | `SectionHeading`, `ButtonLink`, `Icon`, `Photo` | Primitives | no |
 | `TreatmentCard`, `DoctorCard`, `BlogCard` | Content cards. `DoctorCard` is a large feature for one doctor; `detailed` adds confirmed facts on the doctor page | no |
@@ -33,6 +33,7 @@ src/lib          metadata, validation, demo form logic, scroll lock
 - **Lightbox:** a native `<dialog>` opened with `showModal()`, so the browser handles the focus trap, Escape and returning focus.
 - **Comparison slider:** a real range input covers the image, which gives mouse, touch and keyboard support. Without a `before` photo in `gallery.ts`, both sides show the same image and the slider is labelled as a demo.
 - **Open dialogs:** `useScrollLock` keeps the page behind the mobile menu and lightbox still.
+- **New look:** `data-look="next"` on a page switches on the new design tokens in `globals.css`. `Header` floats on the homepage only.
 - **Submit buttons:** disabled until the scripts load, so the browser can't put typed details in the address.
 - **Notices:** the `sample` flags in `clinic.ts` each control their own warnings. `clinic.isLive` only controls search engine access.
 - **Accordion:** answers are always in the HTML. Closed panels are `inert`.

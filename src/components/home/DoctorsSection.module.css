@@ -1,0 +1,10 @@
+.list { display: grid; gap: 1.5rem; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-tint); }
+.panel > img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 0; }
+.copy { align-self: center; padding: clamp(1.75rem, 5vw, 4.5rem); }
+.focus { margin-block: 1rem 1.25rem; font-weight: 600; color: var(--secondary); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2.25rem; }
+@media (min-width: 860px) {
+  .panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .panel > img { aspect-ratio: 5 / 6; }
+}

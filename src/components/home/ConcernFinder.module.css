@@ -1,0 +1,55 @@
+.wrap { position: relative; z-index: 1; margin-top: -2rem; }
+.panel { padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.panel h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.choices button { min-height: 44px; padding: 0.4rem 1.1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font-weight: 500; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.choices button:hover { background: var(--bg-tint); }
+.choices button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.choices button:focus-visible { border-radius: var(--radius-pill); }
+
+.stack { display: grid; margin-top: 1.25rem; }
+.results { grid-area: 1 / 1; display: grid; gap: 0.75rem; }
+.results[hidden] { display: none; }
+.result { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--bg-tint); transition: background-color 0.25s; }
+.result:hover { background: var(--bg-deep); }
+.photo { position: relative; aspect-ratio: 3 / 2; background: var(--bg-deep); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Unselected photos download only when their concern is chosen. */
+.results[hidden] img { display: none; }
+.text { display: flex; flex: 1; flex-direction: column; padding: 1.1rem 1.25rem 1.25rem; }
+.result h3 { font-size: 1.3125rem; }
+.result a { text-decoration: none; }
+.result a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.result a:focus-visible { outline: none; }
+.result a:focus-visible::after { outline: 3px solid var(--secondary); outline-offset: -5px; }
+.result p { margin-top: 0.5rem; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-soft); }
+.result .meta { margin-top: auto; padding-top: 1rem; color: var(--ink); }
+.meta strong { display: block; font-weight: 500; color: var(--ink-soft); }
+.unsure { justify-content: space-between; gap: 1.5rem; padding: 1.35rem; background: var(--accent); }
+.unsure:hover { background: var(--accent-hover); }
+.unsure h3 { max-width: 15ch; }
+.unsure span { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--primary); color: var(--accent); transition: transform 0.35s var(--ease); }
+.unsure:hover span { transform: rotate(-45deg); }
+.small { margin-top: 1rem; font-size: var(--text-sm); color: var(--ink-soft); }
+
+@media (max-width: 599px) {
+  .result { flex-direction: row; }
+  .photo { flex: none; width: 7rem; aspect-ratio: auto; }
+  /* Two people sit apart in this photo. Show one, not the gap between them. */
+  .photo img[src*="/consultation-"] { object-position: 95% 50%; }
+  .text { padding: 1rem 1.1rem; }
+  .result .meta { padding-top: 0.6rem; }
+  .meta strong { display: inline; }
+  .meta strong::after { content: ": "; }
+  .unsure { align-items: center; padding: 1.1rem 1.2rem; }
+}
+@media (min-width: 600px) { .results { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) {
+  .wrap { margin-top: -5rem; }
+  .results { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Keep the tallest set's space, so the page doesn't jump between choices. */
+  .results[hidden] { display: grid; visibility: hidden; }
+  .result:first-child:nth-last-child(2) { flex-direction: row; grid-column: span 2; }
+  .result:first-child:nth-last-child(2) .photo { flex: none; width: 50%; aspect-ratio: auto; }
+  .result.unsure { grid-column: span var(--fill); }
+}

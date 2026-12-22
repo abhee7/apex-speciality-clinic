@@ -4,6 +4,19 @@ The look comes from the subject: skin tones, soft clinic light and one warm high
 
 All tokens live in `src/app/globals.css`. Change them there and the whole site follows.
 
+## New look (homepage only, awaiting approval)
+
+Style cues came from two public sites, Maven Clinic and Tia. No logos, text, photos or code were copied, and the clinic's own colours stay.
+
+- **Headings:** Figtree, large and tightly spaced. Hedvig Letters Serif stays in the logo.
+- **Panels:** coloured sections are rounded and inset from the window edge by `--edge`, on a white page.
+- **Header:** a floating white bar.
+- **Signature:** the hero repeats the logo's two circles at large scale, with the photo inside.
+- **Photo cards:** text sits on a plum fade. The test suite measures its contrast.
+- **To use it on every page:** move the values under `:root:has([data-look="next"])` in `globals.css` into `:root`, and make the header float everywhere.
+
+The rest of this page describes the look of the other pages.
+
 ## Colour
 
 | Token | Value | Use |
@@ -64,3 +77,11 @@ Everything else is a CSS Module next to its component.
 ## Photography
 
 Warm, natural skin and quiet rooms. Files are listed in `scripts/fetch-images.mjs`; `src/data/images.ts` records each source and licence. Dr. Prernaa Suryataley's photo was supplied by the client and lives in `assets/`. Everything else is stock.
+
+Each treatment has its own photo, set by `image` in `treatments.ts` and used on its card, its page and the homepage concern finder. Most show the procedure or something close to it. These are stand-ins, best replaced first with the clinic's own photos:
+
+- **Carbon laser:** a charcoal face mask, not the clinic's carbon lotion
+- **CO2 laser, HIFU and MNRF:** similar handheld devices, not the exact machines
+- **Microblading and RF ablation:** the area treated, not the procedure
+- **Cryotherapy:** a consultation. No suitable free photo was found
+- **Intimate peel:** a neutral portrait, on purpose
