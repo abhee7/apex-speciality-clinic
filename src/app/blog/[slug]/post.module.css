@@ -1,0 +1,27 @@
+.cover { background: linear-gradient(var(--bg-tint) 50%, transparent 50%); max-width: none; }
+.cover img { width: 100%; max-width: var(--container); margin-inline: auto; aspect-ratio: 21 / 9; min-height: 15rem; object-fit: cover; object-position: 50% 28%; border-radius: var(--radius-lg); }
+.layout { display: grid; gap: var(--s5); padding-block: clamp(2.5rem, 5vw, 5rem) var(--section); }
+.contents h2 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; letter-spacing: 0; }
+.contents ul { margin-top: var(--s1); }
+.contents a { display: flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); text-decoration: none; }
+.contents a:hover { color: var(--secondary); text-decoration: underline; }
+.article { max-width: 42rem; font-size: var(--text-lg); line-height: 1.7; }
+.article section { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.article section + section { margin-top: var(--s6); }
+.article section h2 { margin-bottom: var(--s3); font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); }
+.article section ul { display: grid; gap: var(--s1); margin-top: var(--s3); padding-left: 1.25rem; list-style: disc; }
+.article section li::marker { color: var(--secondary); }
+.disclaimer { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--ink-soft); }
+.pager { display: grid; gap: var(--s3); margin-top: var(--s5); font-size: var(--text-base); line-height: 1.35; }
+.pager a { display: flex; align-items: center; gap: var(--s3); min-height: 5rem; padding: var(--s3); border-radius: var(--radius-sm); background: var(--bg-tint); font-weight: 600; text-decoration: none; }
+.pager a:last-child { justify-content: flex-end; text-align: end; }
+.pager a:hover { background: var(--bg-deep); }
+.pager svg { flex: none; }
+.pager small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--ink-soft); }
+.related { display: grid; gap: var(--s5) var(--s4); }
+@media (min-width: 620px) { .pager { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .related { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .layout { grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(3rem, 8vw, 8rem); }
+  .contents { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+}

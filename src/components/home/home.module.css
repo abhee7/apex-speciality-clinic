@@ -1,0 +1,22 @@
+/* Shared layouts for the simpler homepage sections */
+.three { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.three > li { display: grid; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.doctors { display: grid; gap: clamp(4rem, 8vw, 7rem); }
+.voices { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+.voices > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-lg); }
+.voices h2 + p { margin-block: 1rem 2rem; }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem clamp(3rem, 7vw, 6rem); align-items: start; }
+.sticky p { margin-top: 1rem; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
+@media (min-width: 720px) {
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 860px) {
+  .voices { grid-template-columns: 0.85fr 1fr; }
+  .voices > img { aspect-ratio: 4 / 4.6; }
+  .faq { grid-template-columns: 0.8fr 1.2fr; }
+  .sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .contact { grid-template-columns: 1.5fr 1fr; }
+}

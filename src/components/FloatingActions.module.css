@@ -1,0 +1,14 @@
+.stack { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; opacity: 0; visibility: hidden; transform: translateY(1rem); transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s; }
+.visible { opacity: 1; visibility: visible; transform: none; }
+.top, .chat { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 52px; height: 52px; border-radius: var(--radius-pill); box-shadow: var(--shadow); transition: background-color 0.25s; }
+.top { background: var(--surface); color: var(--primary); }
+.top:hover { background: var(--accent); }
+.chat { background: #1b6b4a; color: #fff; font-weight: 600; text-decoration: none; }
+.chat:hover { background: #14543a; }
+.stack :focus-visible { border-radius: var(--radius-pill); outline-color: var(--accent); box-shadow: 0 0 0 7px var(--primary); }
+
+/* One small button on phones and tablets, so it covers less of the page. */
+@media (max-width: 899px) {
+  .top { display: none; }
+  .chat { min-width: 48px; height: 48px; }
+}

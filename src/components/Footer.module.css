@@ -1,0 +1,17 @@
+.footer { padding-block: clamp(3.5rem, 6vw, 5.5rem) 6.5rem; }
+.grid { display: grid; gap: 2.5rem 3rem; grid-template-columns: minmax(0, 1fr); }
+.about p { margin-top: 1.25rem; max-width: 22rem; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.25; }
+.social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.footer h2 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+.footer li a, .footer address a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-primary-soft); text-decoration: none; }
+.footer li a:hover, .footer address a:hover { color: var(--accent); text-decoration: underline; }
+.footer address { display: grid; justify-items: start; font-style: normal; color: var(--on-primary-soft); }
+.footer address a:first-of-type { margin-top: 0.5rem; }
+.hours { display: grid; gap: 0.35rem; margin-top: 1rem; font-size: var(--text-sm); color: var(--on-primary-soft); }
+.hours div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.hours dt { color: var(--on-primary); }
+.hours dd { margin: 0; }
+.end { display: grid; gap: 0.75rem; margin-top: 3rem; font-size: var(--text-sm); color: var(--on-primary-soft); }
+.end p { max-width: 75ch; }
+@media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .grid { grid-template-columns: 1.4fr 0.8fr 1fr 1.4fr; } }

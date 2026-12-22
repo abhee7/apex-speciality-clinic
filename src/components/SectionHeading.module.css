@@ -1,0 +1,5 @@
+.heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4); margin-bottom: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); }
+.heading > div { max-width: 46rem; }
+.heading p { margin-top: var(--s3); }
+.center { justify-content: center; text-align: center; }
+.center p { margin-inline: auto; }

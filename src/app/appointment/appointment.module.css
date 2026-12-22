@@ -1,0 +1,10 @@
+.layout { display: grid; gap: var(--s6); align-items: start; }
+.form { padding: clamp(1.25rem, 4vw, 3rem); }
+.aside { display: grid; gap: var(--s5); }
+.aside h2 { margin-bottom: var(--s3); font-size: var(--h3); }
+.aside ul { display: grid; gap: var(--s2); }
+.aside li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: var(--s2); }
+.aside li svg { margin-top: 0.2rem; color: var(--secondary); }
+.aside a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.urgent { padding: var(--s4); border: 1.5px solid var(--secondary); border-radius: var(--radius); }
+@media (min-width: 950px) { .layout { grid-template-columns: minmax(0, 1fr) 21rem; gap: clamp(3rem, 6vw, 5.5rem); } }

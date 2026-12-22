@@ -1,0 +1,15 @@
+.inner { padding-block: clamp(2rem, 1.25rem + 3vw, 4.5rem); }
+.copy h1 { max-width: 14em; font-size: clamp(2.375rem, 1.5rem + 3vw, 4rem); }
+.copy > p { margin-top: var(--s4); }
+.extra { display: grid; justify-items: start; gap: var(--s4); margin-top: var(--s5); }
+.crumbs { display: flex; flex-wrap: wrap; margin-bottom: var(--s3); font-size: var(--text-sm); color: var(--ink-soft); }
+.crumbs li { display: flex; align-items: center; min-height: 2.75rem; }
+.crumbs li + li::before { content: "/"; margin-inline: 0.6rem; opacity: 0.6; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-lg); }
+.split { display: grid; gap: var(--s5); }
+@media (min-width: 850px) {
+  .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+  .split .photo { aspect-ratio: 6 / 5; }
+}

@@ -1,0 +1,6 @@
+.wrap { padding-bottom: var(--section); }
+.band { display: grid; overflow: hidden; border-radius: var(--radius-lg); }
+.copy { display: grid; align-content: center; justify-items: start; gap: var(--s4); padding: clamp(2rem, 5vw, 4.5rem); }
+.photo { width: 100%; height: 100%; min-height: 15rem; max-height: 30rem; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 799px) { .photo { aspect-ratio: 3 / 2; } }
+@media (min-width: 800px) { .band { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }

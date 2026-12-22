@@ -1,0 +1,15 @@
+.label { display: inline-block; padding: 0.25rem 0.8rem; border-radius: var(--radius-pill); background: var(--accent); color: var(--primary); font-size: 0.875rem; font-weight: 600; }
+.slides { display: grid; overflow-x: clip; margin-top: var(--s4); touch-action: pan-y; cursor: grab; }
+.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(1.5rem); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); }
+.active { opacity: 1; visibility: visible; transform: none; }
+.slide blockquote { max-width: 26em; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty; }
+.slide figcaption { display: grid; margin-top: var(--s4); }
+.slide figcaption span { opacity: 0.8; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s5); }
+.arrow { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 1.5px solid currentColor; border-radius: 50%; transition: background-color 0.25s, color 0.25s; }
+.arrow:hover { background: var(--accent); border-color: var(--accent); color: var(--primary); }
+.arrow:focus-visible, .dot:focus-visible { border-radius: 50%; }
+.dots { display: flex; margin-left: var(--s1); }
+.dot { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.dot::before { content: ""; width: 0.6rem; height: 0.6rem; border: 1.5px solid currentColor; border-radius: var(--radius-pill); transition: width 0.3s var(--ease), background-color 0.3s; }
+.dot[aria-current]::before { width: 1.6rem; background: currentColor; }

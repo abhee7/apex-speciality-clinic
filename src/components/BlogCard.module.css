@@ -1,0 +1,13 @@
+.card { position: relative; }
+.media { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--bg-deep); }
+.media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 0.7s var(--ease); }
+.meta { margin-block: var(--s3) var(--s1); font-size: var(--text-sm); font-weight: 500; color: var(--secondary); }
+.excerpt { margin-top: var(--s1); }
+.link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease); }
+.link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.link:focus-visible { outline: none; }
+.link:focus-visible::after { outline: 3px solid var(--secondary); outline-offset: 4px; }
+@media (hover: hover) {
+  .card:hover .link { background-size: 100% 1px; }
+  .card:hover .media img { transform: scale(1.04); }
+}
