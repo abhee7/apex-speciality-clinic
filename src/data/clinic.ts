@@ -11,7 +11,7 @@ export const clinic = {
     "Skin, hair and scalp care with Dr. Prernaa Suryataley at APEX Speciality Clinic in Bibwewadi, Pune. See treatments, opening hours and directions.",
 
   /** Used for canonical and social links. Set to the live domain, no trailing slash. */
-  url: "https://example.com",
+  url: "https://apex-speciality-clinic.vercel.app",
 
   phone: { display: "084079 85261", e164: "+918407985261" },
   /** Digits only, with country code. Used to build the wa.me link. */

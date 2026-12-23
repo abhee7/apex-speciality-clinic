@@ -2,6 +2,7 @@ import { AppointmentForm } from "@/components/AppointmentForm";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { clinic, phoneHref } from "@/data/clinic";
+import { enquiriesEnabled } from "@/lib/enquiry";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./appointment.module.css";
 
@@ -17,7 +18,11 @@ export default function AppointmentPage() {
   return (
     <>
       <PageHero title="Request an appointment" text="Tell us what you'd like help with and when suits you. It takes about two minutes." crumbs={[{ label: "Appointment" }]}>
-        <p className="note">Demo form: it checks your entries but doesn&apos;t book anything.</p>
+        <p className="note">
+          {enquiriesEnabled
+            ? "This sends a request, not a booking. The clinic will call or WhatsApp you to confirm a time."
+            : "Online requests aren't switched on yet. Please call or WhatsApp the clinic to book."}
+        </p>
       </PageHero>
       <section className="section">
         <div className={`container ${styles.layout}`}>

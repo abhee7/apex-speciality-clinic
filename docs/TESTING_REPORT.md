@@ -22,7 +22,7 @@ Tested on Windows 11 with installed Chrome (Chromium 159) through `playwright-co
 | Homepage widgets, sliders | 39 | Concern finder and its treatment photos, category cards, carousel, FAQ, comparison sliders |
 | Gallery, blog, treatments, doctor | 31 | Filters, lightbox, next and previous, one doctor profile, the 19 old treatment pages return 404 |
 | Anchors, motion, layout | 44 | Sticky bars, reduced motion, spacing, and the top panel of 10 pages at 1440 and 390px |
-| Forms | 52 | Validation, focus, loading, demo message, nothing sent, preselected treatment |
+| Forms | 46 (93 with an endpoint) | Without an endpoint: "not switched on" notice with phone and WhatsApp, submit off, validation, nothing sent. With `NEXT_PUBLIC_ENQUIRY_ENDPOINT` set for QA: the endpoint is mocked, covering validation, focus, 400 field and general errors, 429, 403, 503, network failure, success with reference, the request body against the contract, and reset. Also honeypot, privacy notice, preselected treatment, date range, time windows |
 | Contrast | 56 | 1,794 text elements on solid colours (lowest 5.6:1), and text over 6 homepage photos at 4 widths |
 | Tap targets | 12 | Nothing under 24px; mobile menu controls at least 44px |
 

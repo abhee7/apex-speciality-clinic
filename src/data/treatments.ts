@@ -2,8 +2,19 @@ import type { ImageName } from "./images";
 
 export type TreatmentCategory = "laser" | "skin" | "injectables" | "hair" | "lesions";
 
+/**
+ * Every treatment page. Adding a slug here makes TypeScript ask for its enquiry
+ * service in `treatmentServices.ts`, so the appointment form can never send an unmapped choice.
+ */
+export type TreatmentSlug =
+  | "carbon-laser" | "q-switched-laser" | "co2-laser" | "mnrf" | "hifu"
+  | "chemical-peel" | "hydrafacial" | "microneedling" | "intimate-peel"
+  | "botox" | "dermal-fillers" | "skin-boosters" | "iv-glutathione"
+  | "gfc-hair-treatment" | "laser-hair-reduction" | "microblading"
+  | "mole-removal" | "rf-ablation" | "cryotherapy" | "steroid-injections";
+
 export type Treatment = {
-  slug: string;
+  slug: TreatmentSlug;
   name: string;
   category: TreatmentCategory;
   /** "placeholder" shows an "Availability to be confirmed" label. */

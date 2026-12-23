@@ -1,6 +1,6 @@
 # Dermatology clinic website
 
-A frontend-only site built with Next.js and TypeScript. `npm run build` writes plain HTML, CSS and JavaScript to `out/`, which any static host can serve. There is no backend, database or API: the forms are demos and send nothing.
+A frontend-only site built with Next.js and TypeScript. `npm run build` writes plain HTML, CSS and JavaScript to `out/`, which any static host can serve. There is no backend of its own: the appointment and contact forms send enquiries to the clinic's enquiry system (the admin panel's `public-enquiry` endpoint) once it is configured. See [Connecting the forms](#connecting-the-forms).
 
 ## Run it
 
@@ -29,8 +29,25 @@ Colours, type and spacing are tokens at the top of `src/app/globals.css`.
 1. In `clinic.ts`, set `url` to the live domain and add an email address if you want one shown. Then set `isLive` to `true`. Until then `robots.txt` blocks search engines.
 2. Add the doctor's qualifications and registration in `doctors.ts`, and replace testimonials and stock photos with real, approved content. Set each matching flag in `sample` to `false` only when all of that content is real.
 3. Have Dr. Prernaa approve all 20 treatment pages and the articles. Check the regulatory position on IV glutathione, and the right to use the Hydrafacial name.
-4. Connect the forms. The demo submission is in `src/lib/useDemoForm.ts`; add a privacy notice before collecting health details.
+4. Connect the forms: set both variables below, rebuild, and send one test appointment and one test question to check they arrive in the admin panel. Until then the forms show "Online requests aren't switched on yet" and point people to phone and WhatsApp. Have the clinic confirm the privacy notice in `src/components/FormParts.tsx` (180-day deletion, hosted in India).
 5. Use real before-and-after photos only with written consent, and check local medical advertising rules.
+
+## Connecting the forms
+
+Both forms post JSON to the clinic's `public-enquiry` endpoint: the appointment form as `kind: "appointment"` (shown in the admin panel as an appointment request, never auto-confirmed), the contact form as `kind: "question"`. The code is in `src/lib/enquiry.ts`, `src/lib/useEnquiryForm.ts` and `src/lib/useTurnstile.ts`. Treatment-to-service mapping is in `src/data/treatmentServices.ts`.
+
+The site is hosted on Vercel at https://apex-speciality-clinic.vercel.app, built from GitHub `main`.
+
+1. Set the two variables (names and descriptions in `.env.example`):
+   - `NEXT_PUBLIC_ENQUIRY_ENDPOINT`: the full URL, e.g. `https://<project>.supabase.co/functions/v1/public-enquiry`
+   - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`: the Cloudflare Turnstile **site** key. The secret key belongs only on the server (`TURNSTILE_SECRET`), never in this repository.
+
+   For the live site, set them in Vercel → Project → Settings → Environment Variables (Production). For local builds, copy `.env.example` to `.env.local`, which git ignores.
+2. Rebuild. The values are baked into the static files at build time, so after any change, redeploy on Vercel (or run `npm run build` again locally). Saving the variables alone changes nothing.
+3. In Cloudflare, add `apex-speciality-clinic.vercel.app` (and `localhost` for testing) to the Turnstile widget's allowed hostnames.
+4. On the server, `ALLOWED_ORIGINS` must include `https://apex-speciality-clinic.vercel.app`, plus any custom domain added later. Other origins get 403 and the form shows a "couldn't be sent" message with phone and WhatsApp links.
+
+To test the forms without the real endpoint, build with any endpoint and run QA with the same value, which mocks it: `$env:NEXT_PUBLIC_ENQUIRY_ENDPOINT="http://127.0.0.1:9/x"; npm run build; npm start -- 3100`, then the same variable for `npm run test:qa`.
 
 ## Documentation
 

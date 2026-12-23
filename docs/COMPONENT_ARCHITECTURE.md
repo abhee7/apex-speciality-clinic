@@ -7,7 +7,7 @@ src/app          routes, layout, global tokens
 src/components   shared components, each with its own CSS module
 src/components/home   homepage sections
 src/data         all editable content
-src/lib          metadata, validation, demo form logic, scroll lock
+src/lib          metadata, validation, enquiry sending (useEnquiryForm, Turnstile), scroll lock
 ```
 
 ## Components
@@ -29,7 +29,7 @@ src/lib          metadata, validation, demo form logic, scroll lock
 
 ## Patterns
 
-- **Forms:** `useDemoForm(rules)` handles validation, focus, loading and success. Validators in `src/lib/validation.ts` return an error message or an empty string. Nothing is sent. To connect a backend, replace the timer in `useDemoForm` with a request and handle its errors.
+- **Forms:** `useEnquiryForm({ rules, serverFields, build })` handles validation, focus, sending and the answer. Validators in `src/lib/validation.ts` return an error message or an empty string. `src/lib/enquiry.ts` holds the endpoint settings and `sendEnquiry` (15-second timeout). Answers: 200 shows the reference; 400 puts the server's field errors on the matching fields (via `serverFields`), or shows its error text; 429 asks people to call or WhatsApp; anything else (403, 5xx, network) shows a friendly failure with phone and WhatsApp links. `useTurnstile` loads Cloudflare Turnstile only when a site key is set. `FormParts` has the submit button, privacy notice, honeypot, not-switched-on notice, problem and success messages.
 - **Lightbox:** a native `<dialog>` opened with `showModal()`, so the browser handles the focus trap, Escape and returning focus.
 - **Comparison slider:** a real range input covers the image, which gives mouse, touch and keyboard support. Without a `before` photo in `gallery.ts`, both sides show the same image and the slider is labelled as a demo.
 - **Open dialogs:** `useScrollLock` keeps the page behind the mobile menu and lightbox still.

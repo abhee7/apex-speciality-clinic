@@ -27,6 +27,19 @@ async function launch() {
 const browser = await launch();
 const origin = new URL(base).origin;
 
+// The forms' enquiry endpoint. Pass the value the site was built with, and the form tests mock it:
+//   $env:NEXT_PUBLIC_ENQUIRY_ENDPOINT="https://..."; npm run test:qa
+// Without it, the site must have been built without one, and the forms must say they aren't switched on.
+const endpoint = (process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT ?? "").trim();
+const isEndpoint = (url = "") => Boolean(endpoint) && url.startsWith(endpoint);
+// Cloudflare Turnstile, loaded only when the site was built with a site key, is replaced by a stub that passes at once.
+const TURNSTILE = /^https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/;
+const turnstileStub = `window.turnstile = {
+  render(el, o) { el.dataset.qaTurnstile = "ready"; setTimeout(() => o.callback && o.callback("qa-token")); return "qa-" + Math.random(); },
+  getResponse() { return "qa-token"; }, reset() {}, remove() {},
+};`;
+let turnstileLoaded = false;
+
 // Next.js prefetches these on every page. One missing file would otherwise fail every check.
 const isPrefetch = (url = "") => /\/__next\.[^?]*\.txt/.test(url);
 const brokenPrefetches = new Map();
@@ -42,21 +55,27 @@ async function withPage(area, label, options, fn) {
     problems.push(`external request ${route.request().url()}`);
     return route.abort();
   });
+  await context.route(TURNSTILE, (route) => {
+    turnstileLoaded = true;
+    return route.fulfill({ contentType: "text/javascript", body: turnstileStub });
+  });
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   page.on("console", (m) => {
     if (m.type() !== "error") return;
     if (expected404 && /404/.test(m.text())) return;
     if (isPrefetch(m.location().url)) return; // counted once, below
+    if (isEndpoint(m.location().url)) return; // the form tests answer with errors on purpose
     problems.push(`console: ${m.text()} ${m.location().url ?? ""}`);
   });
   page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
   page.on("response", (r) => {
-    if (r.status() < 400) return;
+    if (r.status() < 400 || isEndpoint(r.url())) return;
     if (isPrefetch(r.url())) brokenPrefetches.set(new URL(r.url()).pathname, r.status());
     else if (!expected404) problems.push(`${r.status()} ${r.url()}`);
   });
   page.on("requestfailed", (r) => {
+    if (isEndpoint(r.url())) return;
     const reason = r.failure()?.errorText ?? "";
     // Prefetches are cancelled when the page changes. "csp" is JavaScript switched off by the test.
     if (reason !== "net::ERR_ABORTED" && reason !== "csp") problems.push(`failed ${r.url()} ${reason}`);
@@ -668,63 +687,184 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
 }
 
 // --- Forms ---------------------------------------------------------------------
-const day = (offset) => { const d = new Date(); d.setDate(d.getDate() + offset); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
+// Dates as the clinic sees them: India time, wherever the test runs.
+const clinicDay = (offset) => {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const part = (type) => parts.find((p) => p.type === type).value;
+  const d = new Date(`${part("year")}-${part("month")}-${part("day")}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + offset);
+  return d.toISOString().slice(0, 10);
+};
+const isSunday = (iso) => new Date(`${iso}T00:00:00Z`).getUTCDay() === 0;
+const firstDay = (from, test) => { for (let i = from; ; i++) if (test(clinicDay(i))) return clinicDay(i); };
+const openDay = firstDay(3, (d) => !isSunday(d));
+const otherOpenDay = firstDay(10, (d) => !isSunday(d));
+const sunday = firstDay(1, isSunday);
 const formCases = [
-  { path: "/contact/", form: "Contact form", first: "name", required: ["name", "email", "message", "consent"], good: { name: "Test Person", email: "test@example.com", phone: "+00 1234567", message: "Hello from the test" }, bad: [["email", "nope@"], ["phone", "abc"]] },
-  { path: "/appointment/", form: "Appointment request", first: "name", required: ["name", "phone", "date", "treatment", "consent"], good: { name: "Test Person", phone: "+00 (123) 456-7890", email: "test@example.com", date: day(3), treatment: "botox", message: "Hello from the test" }, bad: [["email", "no at sign"], ["phone", "12345"], ["date", day(-1)]] },
-  { path: "/", form: "Contact form", first: "name", required: ["name", "email", "message", "consent"], good: { name: "Test Person", email: "test@example.com", message: "Hello from the test" }, bad: [["phone", "phone"]] },
+  {
+    path: "/contact/", form: "Contact form", kind: "question", required: ["name", "phone", "message", "consent"],
+    good: { name: "Test Person", phone: "98765 43210", email: "test@example.com", message: "Hello from the test" },
+    bad: [["email", "nope@", "nope@"], ["phone", "12345 67890", "a number starting with 1"]],
+    server: ["phone", "phone", "This number can't be used."], success: /reply by phone or WhatsApp/i,
+  },
+  {
+    path: "/appointment/", form: "Appointment request", kind: "appointment", required: ["name", "phone", "date", "time", "treatment", "consent"],
+    good: { name: "Test Person", phone: "+91 (987) 654-3210", email: "test@example.com", date: openDay, time: "4 PM – 7 PM", treatment: "botox", message: "Hello from the test" },
+    bad: [["email", "no at sign", "no at sign"], ["phone", "12345", "12345"], ["date", clinicDay(-1), "yesterday"], ["date", sunday, "a Sunday"], ["date", clinicDay(95), "95 days ahead"]],
+    server: ["preferred_date", "date", "The clinic is closed that day."], success: /Nothing is booked until they confirm/,
+  },
+  {
+    path: "/", form: "Contact form", kind: "question", required: ["name", "phone", "message", "consent"],
+    good: { name: "Test Person", phone: "08407985261", message: "Hello from the test" },
+    bad: [["phone", "phone", "phone"]],
+    server: ["full_name", "name", "Enter your full name."], success: /reply by phone or WhatsApp/i,
+  },
 ];
+const formTools = (page, c) => {
+  const form = page.getByRole("form", { name: c.form });
+  const field = (n) => form.locator(`[name="${n}"]`);
+  return {
+    form, field,
+    submit: form.locator('button[type="submit"]'),
+    set: async (n, v) => ((await field(n).evaluate((e) => e.tagName)) === "SELECT" ? field(n).selectOption(v) : field(n).fill(v)),
+    errorOf: (n) => field(n).evaluate((e) => (e.getAttribute("aria-invalid") === "true" ? (e.getAttribute("aria-describedby") ?? "").split(" ").map((id) => document.getElementById(id)).filter((x) => x && /error/.test(x.id)).map((x) => x.textContent).join() : "")),
+    invalid: () => form.locator('[aria-invalid="true"]').evaluateAll((e) => e.map((x) => x.name)),
+    offline: () => form.getByText("Online requests aren't switched on yet").count().then((n) => n > 0),
+  };
+};
+// Link prefetches and images may load meanwhile. Anything else, or anything typed, is a failure.
+const leaksIn = (sent) => sent.filter((s) => !/^(HEAD|GET) \S+?(\/|\/maps\?cid=\d+&hl=en&z=16&output=embed|\.txt\?_rsc=[\w-]+|\.webp|\.js)$/.test(s) || /test(%20|\+| )person|test@|98765|hello/i.test(decodeURIComponent(s)));
 for (const c of formCases) {
   task(() => withPage("Forms", c.path, {}, async (page) => {
     await open(page, c.path);
-    const form = page.getByRole("form", { name: c.form });
+    const { form, field, submit, set, errorOf, invalid, offline } = formTools(page, c);
     await form.scrollIntoViewIfNeeded();
-    const field = (n) => form.locator(`[name="${n}"]`);
-    const set = async (n, v) => ((await field(n).evaluate((e) => e.tagName)) === "SELECT" ? field(n).selectOption(v) : field(n).fill(v));
-    const submit = form.locator('button[type="submit"]');
-    const errorOf = (n) => field(n).evaluate((e) => (e.getAttribute("aria-invalid") === "true" ? (e.getAttribute("aria-describedby") ?? "").split(" ").map((id) => document.getElementById(id)).filter((x) => x && /error/.test(x.id)).map((x) => x.textContent).join() : ""));
-    const invalid = () => form.locator('[aria-invalid="true"]').evaluateAll((e) => e.map((x) => x.name));
-
     await page.waitForLoadState("networkidle");
     const sent = [];
     page.on("request", (r) => sent.push(`${r.method()} ${r.url()}`));
+
+    // Every form has the honeypot, hidden from people, and the privacy notice tied to the consent box.
+    const trap = await field("website").evaluate((e) => ({ tab: e.tabIndex, auto: e.autocomplete, hidden: Boolean(e.closest('[aria-hidden="true"][inert]')) }));
+    check("Forms", `${c.path}: honeypot is hidden and out of the tab order`, trap.tab === -1 && trap.auto === "off" && trap.hidden, trap);
+    const notice = await field("consent").evaluate((e) => (e.getAttribute("aria-describedby") ?? "").split(" ").map((id) => document.getElementById(id)?.textContent ?? "").join(" "));
+    check("Forms", `${c.path}: consent box points to the privacy notice`, /hosted in India/.test(notice) && /180 days/.test(notice) && /withdraw/.test(notice), notice);
+
+    if (await offline()) {
+      check("Forms", `${c.path}: QA was run without an endpoint, like the build`, !endpoint, "NEXT_PUBLIC_ENQUIRY_ENDPOINT is set here, but the site was built without it");
+      const links = await form.locator(".note a").evaluateAll((l) => l.map((a) => a.href));
+      check("Forms", `${c.path}: not-switched-on notice offers phone and WhatsApp`, links.some((h) => h.startsWith("tel:+91")) && links.some((h) => h.startsWith("https://wa.me/")), links);
+      check("Forms", `${c.path}: submit is off`, await submit.isDisabled());
+      for (const [n, v, label] of c.bad) {
+        await set(n, v);
+        await field(n).blur();
+        check("Forms", `${c.path}: rejects ${n} "${label}" when leaving the field`, (await errorOf(n)).length > 5, await errorOf(n));
+        await set(n, c.good[n] ?? "");
+      }
+      for (const [n, v] of Object.entries(c.good)) await set(n, v);
+      await field("consent").check();
+      check("Forms", `${c.path}: errors clear as fields are fixed`, (await invalid()).length === 0, await invalid());
+      await field("name").press("Enter");
+      await page.waitForTimeout(400);
+      check("Forms", `${c.path}: Enter doesn't send or show success`, (await form.count()) === 1 && (await page.locator('main [role="status"]', { hasText: /received|sent/i }).count()) === 0);
+      const leaks = leaksIn(sent);
+      check("Forms", `${c.path}: nothing is sent`, leaks.length === 0, leaks);
+      const kept = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }) + document.cookie + location.search);
+      check("Forms", `${c.path}: nothing typed is stored`, !/Test Person|98765/.test(kept), kept);
+      return;
+    }
+
+    if (!check("Forms", `${c.path}: QA knows the endpoint the site was built with`, endpoint, "The forms are switched on. Run QA with NEXT_PUBLIC_ENQUIRY_ENDPOINT set to the same value so it can be mocked.")) return;
+    // The mock endpoint answers each POST with the next reply in `replies`.
+    const replies = [];
+    const bodies = [];
+    await page.route((url) => isEndpoint(url.href), async (route) => {
+      const cors = { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type" };
+      if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+      bodies.push({ at: Date.now(), body: route.request().postDataJSON(), type: route.request().headers()["content-type"] });
+      const reply = replies.shift() ?? { status: 500, json: { error: "no reply queued" } };
+      if (reply.abort) return route.abort("failed");
+      if (reply.delay) await new Promise((r) => setTimeout(r, reply.delay));
+      return route.fulfill({ status: reply.status, headers: cors, contentType: "application/json", body: JSON.stringify(reply.json) });
+    });
+    const alert = form.locator('[role="alert"]');
+    const alertCheck = async (name, pattern) => {
+      await alert.waitFor({ timeout: 20000 });
+      const a = await alert.evaluate((e) => ({ text: e.innerText, focused: e === document.activeElement, tel: Boolean(e.querySelector('a[href^="tel:"]')), wa: Boolean(e.querySelector('a[href^="https://wa.me/"]')) }));
+      check("Forms", `${c.path}: ${name}`, pattern.test(a.text) && a.focused && a.tel && a.wa, a);
+    };
+    /** Queues a reply, submits, and waits until the endpoint has answered and the form is idle again. */
+    const send = async (reply) => {
+      replies.push(reply);
+      const before = bodies.length;
+      await submit.click();
+      for (const end = Date.now() + 20000; bodies.length === before && Date.now() < end;) await page.waitForTimeout(50);
+      await page.waitForFunction((name) => document.querySelector(`form[aria-label="${name}"]`)?.getAttribute("aria-busy") !== "true", c.form, { timeout: 20000 });
+    };
 
     await submit.click();
     check("Forms", `${c.path}: empty submit marks each required field`, (await invalid()).join() === c.required.join(), await invalid());
     const messages = await Promise.all(c.required.map(errorOf));
     check("Forms", `${c.path}: each error has a linked message`, messages.every((m) => m.length > 5), messages);
-    check("Forms", `${c.path}: focus goes to the first invalid field`, (await page.evaluate(() => document.activeElement.name)) === c.first);
+    check("Forms", `${c.path}: focus goes to the first invalid field`, (await page.evaluate(() => document.activeElement.name)) === c.required[0]);
 
     for (const [n, v] of Object.entries(c.good)) await set(n, v);
     await field("consent").check();
     check("Forms", `${c.path}: errors clear as fields are fixed`, (await invalid()).length === 0, await invalid());
-    for (const [n, v] of c.bad) {
+    for (const [n, v, label] of c.bad) {
       await set(n, v);
       await submit.click();
       const error = await errorOf(n);
-      const shown = /^20\d\d-/.test(v) ? "in the past" : v;
-      check("Forms", `${c.path}: rejects ${n} "${shown}"`, error && (await form.getAttribute("aria-busy")) === "false", error);
+      check("Forms", `${c.path}: rejects ${n} "${label}"`, error && (await form.getAttribute("aria-busy")) === "false", error);
       // Fails if the error that appears on blur moves the button away before the mouse is released.
       const focused = await page.evaluate(() => document.activeElement.name || document.activeElement.tagName);
       check("Forms", `${c.path}: the click after a bad ${n} submits and moves focus there`, focused === n, `focus is on ${focused}: the click did not reach the button`);
       await set(n, c.good[n] ?? "");
     }
+    check("Forms", `${c.path}: nothing is sent while the form has errors`, bodies.length === 0, bodies);
 
+    // Server errors: on the matching field when there is one, otherwise above the button.
+    const [serverName, formName, serverText] = c.server;
+    await send({ status: 400, json: { error: "Validation failed", fields: { [serverName]: serverText } } });
+    await form.locator(`[name="${formName}"][aria-invalid="true"]`).waitFor({ timeout: 5000 });
+    check("Forms", `${c.path}: a 400 for ${serverName} shows on ${formName} and focuses it`, (await errorOf(formName)) === serverText && (await page.evaluate(() => document.activeElement.name)) === formName, await errorOf(formName));
+    // Emptied first: typing the same value again would not count as a change.
+    if (formName === "date") await set(formName, otherOpenDay);
+    else { await set(formName, ""); await set(formName, c.good[formName]); }
+    check("Forms", `${c.path}: the server's error clears when the field changes`, (await invalid()).length === 0, await invalid());
+    await send({ status: 400, json: { error: "Request rejected." } });
+    await alertCheck("a 400 without fields shows the error text with phone and WhatsApp", /Request rejected\./);
+    await send({ status: 429, json: { error: "Too many requests" } });
+    await alertCheck("a 429 says there were too many requests", /too many requests/i);
+    await send({ status: 403, json: { error: "Origin not allowed" } });
+    await alertCheck("a 403 shows a friendly failure", /couldn't be sent/i);
+    await send({ status: 503, json: { error: "Unavailable" } });
+    await alertCheck("a 503 shows a friendly failure", /couldn't be sent/i);
+    await send({ abort: true });
+    await alertCheck("a network failure shows a friendly failure", /couldn't be sent/i);
+
+    replies.push({ status: 200, json: { enquiry_ref: "APX-QA0001" }, delay: 600 });
     await submit.click();
     const busy = await form.evaluate((f) => ({ busy: f.getAttribute("aria-busy"), text: f.querySelector('button[type="submit"]').innerText, disabled: f.querySelector('button[type="submit"]').getAttribute("aria-disabled") }));
-    check("Forms", `${c.path}: shows a loading state`, busy.busy === "true" && busy.disabled === "true" && /checking/i.test(busy.text), busy);
-    const done = page.locator('main [role="status"]', { hasText: "demo" });
-    await done.waitFor();
+    check("Forms", `${c.path}: shows a sending state`, busy.busy === "true" && busy.disabled === "true" && /sending/i.test(busy.text), busy);
+    const done = page.locator('main [role="status"]', { hasText: "APX-QA0001" });
+    await done.waitFor({ timeout: 20000 });
     const text = await done.innerText();
-    check("Forms", `${c.path}: success says it is a demo and nothing was sent`, /this is a demo/i.test(text) && /(nothing is booked|nothing was sent)/i.test(text), text);
+    check("Forms", `${c.path}: success shows the reference and what happens next`, c.success.test(text), text);
     check("Forms", `${c.path}: success message gets focus`, await done.evaluate((d) => d === document.activeElement));
-    // Link prefetches and images may load meanwhile. Anything else, or anything typed, is a failure.
-    const leaks = sent.filter((s) => !/^(HEAD|GET) \S+?(\/|\/maps\?cid=\d+&hl=en&z=16&output=embed|\.txt\?_rsc=[\w-]+|\.webp|\.js)$/.test(s) || /test(%20|\+| )person|test@|1234567|hello/i.test(decodeURIComponent(s)));
-    check("Forms", `${c.path}: nothing is sent`, leaks.length === 0, leaks);
+
+    const { at, body, type } = bodies.at(-1);
+    const expected = { kind: c.kind, full_name: c.good.name, phone: c.good.phone, consent: true, website: "", page: `apex-speciality-clinic ${c.path}`,
+      ...(c.good.email ? { email: c.good.email } : {}), message: c.good.message,
+      ...(c.kind === "appointment" ? { service: "Anti-Aging Treatment", concern: "Botox", preferred_date: otherOpenDay, preferred_time: "4 PM – 7 PM" } : {}),
+      ...(turnstileLoaded ? { turnstile_token: "qa-token" } : {}) };
+    const wrong = Object.entries(expected).filter(([k, v]) => body[k] !== v).map(([k, v]) => `${k}: ${JSON.stringify(body[k])} instead of ${JSON.stringify(v)}`);
+    const extra = Object.keys(body).filter((k) => !(k in expected) && k !== "rendered_at");
+    check("Forms", `${c.path}: sends the fields of the contract`, wrong.length === 0 && extra.length === 0 && type === "application/json", { wrong, extra, type });
+    check("Forms", `${c.path}: rendered_at is when the form appeared`, typeof body.rendered_at === "number" && at - body.rendered_at >= 3000 && at - body.rendered_at < 120000, { rendered_at: body.rendered_at, at });
     const kept = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }) + document.cookie + location.search);
-    check("Forms", `${c.path}: nothing typed is stored`, !/Test Person|1234567/.test(kept), kept);
+    check("Forms", `${c.path}: nothing typed is stored`, !/Test Person|98765/.test(kept), kept);
     await done.getByRole("button").click();
-    check("Forms", `${c.path}: form can be filled in again, empty`, (await field("name").inputValue()) === "" && (await invalid()).length === 0);
+    check("Forms", `${c.path}: form can be filled in again, empty`, (await field("name").inputValue()) === "" && (await invalid()).length === 0 && (await alert.count()) === 0);
   }));
 }
 
@@ -739,8 +879,10 @@ task(() => withPage("Forms", "preselect", {}, async (page) => {
   await page.waitForURL("**/appointment/**");
   await page.waitForTimeout(300);
   check("Forms", "booking link on a treatment page preselects it", (await value()) === "hifu", await value());
-  const min = await page.locator('[name="date"]').getAttribute("min");
-  check("Forms", "date picker starts at today", min === day(0), min);
+  const range = await page.locator('[name="date"]').evaluate((d) => [d.min, d.max]);
+  check("Forms", "date picker runs from today to 90 days ahead, clinic time", range[0] === clinicDay(0) && range[1] === clinicDay(90), range);
+  const times = await page.locator('[name="time"] option').evaluateAll((o) => o.map((x) => x.value).filter(Boolean));
+  check("Forms", "preferred time offers exactly the five windows", times.join("|") === "11 AM – 1 PM|1 PM – 4 PM|4 PM – 7 PM|7 PM – 9 PM|Any time", times);
 }));
 
 // Before the scripts load, the browser would submit the form itself.
@@ -903,7 +1045,11 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       }
       if (half) return;
       await open(page, "/contact/");
-      await page.locator('form button[type="submit"]').click();
+      // Errors shown on leaving each field, which works whether or not the form can be sent.
+      for (const [name, value] of [["name", "x"], ["phone", "abc"], ["email", "nope@"]]) {
+        await page.locator(`main form [name="${name}"]`).fill(value);
+        await page.locator(`main form [name="${name}"]`).blur();
+      }
       await contrast(page, `form errors at ${width}`, "form");
       await open(page, "/");
       if (width > 1000) {

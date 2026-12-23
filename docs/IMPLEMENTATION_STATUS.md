@@ -7,7 +7,8 @@ Updated 23 December 2026.
 - **Pages:** homepage, about, treatments, 20 treatment pages, doctor, gallery, blog, 6 articles, contact, appointment and a 404 page.
 - **Design:** one look across all pages. See `DESIGN_SYSTEM.md`.
 - **Homepage:** hero, concern finder, treatment categories, doctor, why choose us, visit steps, testimonials, comparison sliders, photo band, FAQ, articles, map and contact form.
-- **Interactions:** treatments dropdown, mobile menu, sticky header, gallery filter and lightbox, comparison slider, testimonial carousel, FAQ, blog filter, form validation with loading and success states, WhatsApp and phone links, scroll and hover effects.
+- **Interactions:** treatments dropdown, mobile menu, sticky header, gallery filter and lightbox, comparison slider, testimonial carousel, FAQ, blog filter, WhatsApp and phone links, scroll and hover effects.
+- **Forms:** the appointment and contact forms send enquiries to the clinic's admin panel through its `public-enquiry` endpoint, with validation, a honeypot, Cloudflare Turnstile, a privacy notice, and clear messages for every server answer. They need `NEXT_PUBLIC_ENQUIRY_ENDPOINT` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` at build time (see the README). Without an endpoint they say online requests aren't switched on yet and point to phone and WhatsApp.
 - **Search engines:** page titles, descriptions, social tags, sitemap and robots file.
 
 ## Changed from the original brief, at the client's request
@@ -37,4 +38,6 @@ Updated 23 December 2026.
 
 ## Not included
 
-By design there is no backend: no real bookings, messages, accounts, payments or stored data. Both forms say so. To connect them, see `COMPONENT_ARCHITECTURE.md`.
+The site has no backend of its own: no accounts, payments or data stored by the site. Form submissions go to the clinic's enquiry system and arrive as requests the front desk confirms by phone or WhatsApp. Nothing is booked automatically. See `COMPONENT_ARCHITECTURE.md` and the README.
+
+Still to do before live: set the two form variables and rebuild, add the live hostname to Turnstile and to the server's `ALLOWED_ORIGINS`, and have the clinic confirm the privacy notice.
