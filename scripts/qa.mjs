@@ -274,9 +274,6 @@ task(() => withPage("Header", "dropdown", {}, async (page) => {
 
   await page.evaluate(() => scrollTo(0, 1500));
   await page.waitForTimeout(150);
-  const h = await page.locator("body > header").evaluate((e) => ({ top: e.getBoundingClientRect().top, bg: getComputedStyle(e).backgroundColor, hit: e.contains(document.elementFromPoint(200, 20)) }));
-  check("Header", "header sticks to the top, solid and above the page", h.top === 0 && h.hit && !/, 0\)|transparent/.test(h.bg), h);
-
   await page.goto(base + "/about/");
   await page.keyboard.press("Tab");
   const skip = await page.evaluate(() => document.activeElement.className);
@@ -605,12 +602,26 @@ task(() => withPage("Homepage", "treatment photo cards", {}, async (page) => {
   check("Homepage", "a category card opens that part of the treatments page", top > 60 && top < 500, { url: page.url(), top });
 }));
 
-task(() => withPage("Header", "floating bar", {}, async (page) => {
-  await open(page, "/");
+for (const path of ["/", "/about/", "/treatments/cryotherapy/"]) task(() => withPage("Header", `floating bar on ${path}`, {}, async (page) => {
+  await open(page, path);
   await page.evaluate(() => scrollTo({ top: 1500, behavior: "instant" }));
   await painted(page);
   const bar = await page.locator("body > header > div").evaluate((e) => { const r = e.getBoundingClientRect(); return { top: r.top, bg: getComputedStyle(e).backgroundColor, hit: e.contains(document.elementFromPoint(r.left + 60, r.top + 30)), beside: !document.querySelector("body > header").contains(document.elementFromPoint(10, r.top + 30)) }; });
-  check("Header", "homepage bar floats, solid, and doesn't block the page beside it", bar.top > 0 && bar.top < 40 && bar.hit && bar.beside && !/, 0\)|transparent/.test(bar.bg), bar);
+  check("Header", `${path}: bar floats, solid, and doesn't block the page beside it`, bar.top > 0 && bar.top < 40 && bar.hit && bar.beside && !/, 0\)|transparent/.test(bar.bg), bar);
+}));
+
+// Every page opens with a plum panel behind the floating bar, and its text must start below the bar.
+for (const width of [1440, 390]) task(() => withPage("Layout", `page tops at ${width}`, { viewport: { width, height: 900 } }, async (page) => {
+  for (const path of mainRoutes) {
+    await open(page, path);
+    const top = await page.evaluate(() => {
+      const bar = document.querySelector("body > header > div").getBoundingClientRect();
+      const panel = document.querySelector("main .dark").getBoundingClientRect();
+      const first = document.querySelector("main .dark :is(nav, h1)").getBoundingClientRect();
+      return { behind: panel.top < bar.top && panel.left < bar.left && panel.right > bar.right, gap: Math.round(first.top - bar.bottom) };
+    });
+    check("Layout", `${path} at ${width}: panel sits behind the header, text below it`, top.behind && top.gap >= 8, top);
+  }
 }));
 
 // Headings must not land under the sticky bars after a jump.

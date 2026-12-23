@@ -1,5 +1,5 @@
-.filter { min-height: 2.75rem; margin: 0 var(--s1) var(--s1) 0; padding: 0.4rem 1.25rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); font-weight: 500; transition: background-color 0.25s, color 0.25s; }
-.filter:hover { background: var(--bg-deep); }
+.filter { min-height: 2.75rem; margin: 0 var(--s1) var(--s1) 0; padding: 0.4rem 1.25rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font-weight: 500; transition: background-color 0.25s, color 0.25s; }
+.filter:hover { background: var(--bg-tint); }
 .filter[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
 .spaced { margin-top: var(--s4); }

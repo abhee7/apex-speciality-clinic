@@ -1,15 +1,35 @@
-.inner { padding-block: clamp(2rem, 1.25rem + 3vw, 4.5rem); }
-.copy h1 { max-width: 14em; font-size: clamp(2.375rem, 1.5rem + 3vw, 4rem); }
+/* Sits behind the floating header, inset from the window edge, like the homepage hero. */
+.hero { position: relative; margin: calc(var(--edge) - var(--header-h)) var(--edge) 0; border-radius: var(--radius-lg); overflow: clip; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: calc(var(--header-h) + 1.25rem) clamp(2.5rem, 5vw, 4.5rem); }
+.copy h1 { max-width: 14em; font-size: clamp(2.375rem, 1.4rem + 3.3vw, 4.25rem); }
 .copy > p { margin-top: var(--s4); }
 .extra { display: grid; justify-items: start; gap: var(--s4); margin-top: var(--s5); }
-.crumbs { display: flex; flex-wrap: wrap; margin-bottom: var(--s3); font-size: var(--text-sm); color: var(--ink-soft); }
+.crumbs { display: flex; flex-wrap: wrap; margin-bottom: var(--s3); font-size: var(--text-sm); color: var(--on-primary-soft); }
 .crumbs li { display: flex; align-items: center; min-height: 2.75rem; }
 .crumbs li + li::before { content: "/"; margin-inline: 0.6rem; opacity: 0.6; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
-.crumbs a:hover { text-decoration: underline; }
-.photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-lg); }
-.split { display: grid; gap: var(--s5); }
-@media (min-width: 850px) {
-  .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-  .split .photo { aspect-ratio: 6 / 5; }
+.crumbs a:hover { color: var(--accent); text-decoration: underline; }
+
+.overlap { padding-bottom: calc(var(--overlap) - 1rem); }
+
+.art { position: relative; isolation: isolate; }
+.art img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-lg); }
+/* Keeps the handheld device in view. */
+.art img[src*="/facial-device-"] { object-position: 50% 100%; }
+.art::before { content: ""; position: absolute; z-index: -1; left: -2.5rem; bottom: -4.5rem; width: 11rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
+.art::after { content: ""; position: absolute; z-index: -1; right: -2.75rem; top: -1.5rem; width: 9rem; aspect-ratio: 1; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0.75; }
+/* On phones the ring stays inside the gap above the photo, clear of the text and button. */
+.circles { display: none; }
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 5vw, 5rem); padding-top: calc(var(--header-h) + 2.5rem); }
+  .art img { aspect-ratio: 6 / 5; }
+  .art::after { right: -4rem; top: -4rem; width: 15rem; }
+  .single { grid-template-columns: minmax(0, 1fr); }
+  .plain { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  /* No photo: the two circles stand alone, running off the bottom of the panel. */
+  .circles { display: block; position: relative; align-self: stretch; }
+  .circles::before, .circles::after { content: ""; position: absolute; top: 12%; width: clamp(15rem, 24vw, 21rem); aspect-ratio: 1; border-radius: 50%; }
+  .circles::before { left: 0; background: var(--primary-hover); }
+  .circles::after { left: 45%; border: 1.5px solid var(--accent); }
 }

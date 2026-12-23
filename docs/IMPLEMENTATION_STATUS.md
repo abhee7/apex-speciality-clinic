@@ -5,7 +5,8 @@ Updated 23 December 2026.
 ## Built
 
 - **Pages:** homepage, about, treatments, 20 treatment pages, doctor, gallery, blog, 6 articles, contact, appointment and a 404 page.
-- **Homepage:** new look on the `redesign-homepage` branch, awaiting approval. Hero, concern finder, treatment categories, doctor, why choose us, visit steps, testimonials, comparison sliders, photo band, FAQ, articles, map and contact form.
+- **Design:** one look across all pages. See `DESIGN_SYSTEM.md`.
+- **Homepage:** hero, concern finder, treatment categories, doctor, why choose us, visit steps, testimonials, comparison sliders, photo band, FAQ, articles, map and contact form.
 - **Interactions:** treatments dropdown, mobile menu, sticky header, gallery filter and lightbox, comparison slider, testimonial carousel, FAQ, blog filter, form validation with loading and success states, WhatsApp and phone links, scroll and hover effects.
 - **Search engines:** page titles, descriptions, social tags, sitemap and robots file.
 

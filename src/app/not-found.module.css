@@ -1,4 +1,2 @@
-.page { display: grid; align-items: center; min-height: 65vh; }
-.page h1 { max-width: 14ch; }
-.page p { margin-top: 1.25rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2rem; }
+.page { padding-bottom: var(--section); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }

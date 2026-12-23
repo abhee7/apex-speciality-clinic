@@ -47,7 +47,7 @@ export default async function TreatmentPage({ params }: Props) {
         image={treatment.image}
         imageAlt={`Stock photo illustrating ${treatment.name}`}
       >
-        <ButtonLink href={bookHref}>Request an appointment</ButtonLink>
+        <ButtonLink href={bookHref} variant="accent">Request an appointment</ButtonLink>
       </PageHero>
 
       <div className={`container section ${styles.layout}`}>

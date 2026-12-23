@@ -1,21 +1,17 @@
 # Design system
 
-The look comes from the subject: skin tones, soft clinic light and one warm highlight. It keeps the reference site's rhythm (split hero, dark contact strip, overlapping photos, a ringed centrepiece, arrow pills, cards that invert on hover) and replaces its blue palette, heavy type, automatic motion and unverified figures.
+The look comes from the subject: skin tones, soft clinic light and one warm highlight. Every page shares it. Style cues came from two public sites, Maven Clinic and Tia. No logos, text, photos or code were copied.
 
 All tokens live in `src/app/globals.css`. Change them there and the whole site follows.
 
-## New look (homepage only, awaiting approval)
+## Main ideas
 
-Style cues came from two public sites, Maven Clinic and Tia. No logos, text, photos or code were copied, and the clinic's own colours stay.
-
-- **Headings:** Figtree, large and tightly spaced. Hedvig Letters Serif stays in the logo.
-- **Panels:** coloured sections are rounded and inset from the window edge by `--edge`, on a white page.
-- **Header:** a floating white bar.
-- **Signature:** the hero repeats the logo's two circles at large scale, with the photo inside.
+- **Panels:** `.tint` and `.section.dark` blocks placed directly in `<main>` are rounded and inset from the window edge by `--edge`, on a white page.
+- **Header:** a floating white bar. Every page starts with a plum panel that runs behind it: `HomeHero` on the homepage, `PageHero` elsewhere.
+- **Signature:** heroes repeat the logo's filled circle and ring. On the homepage the photo sits inside them, on pages with a photo they show behind it, and on pages without one they stand alone from 900px.
+- **Photo and text together:** one panel with the photo filling one side (doctor, lead article, closing call to action).
 - **Photo cards:** text sits on a plum fade. The test suite measures its contrast.
-- **To use it on every page:** move the values under `:root:has([data-look="next"])` in `globals.css` into `:root`, and make the header float everywhere.
-
-The rest of this page describes the look of the other pages.
+- **Forms:** white fields on a mist panel.
 
 ## Colour
 
@@ -25,8 +21,8 @@ The rest of this page describes the look of the other pages.
 | `--primary-hover` | `#5a2f42` | Button hover |
 | `--secondary` | `#94484f` rose | Links, focus ring, small emphasis |
 | `--accent` | `#f2dfa3` butter | Arrow discs, highlights, buttons on plum |
-| `--bg`, `--surface` | `#fcfafa`, `#ffffff` | Page, cards |
-| `--bg-tint`, `--bg-deep` | `#f1ebea`, `#e4dad8` | Alternating bands, hero |
+| `--bg`, `--surface` | `#ffffff` | Page, cards |
+| `--bg-tint`, `--bg-deep` | `#f6f0ee`, `#e4dad8` | Panels, photo placeholders |
 | `--ink`, `--ink-soft` | `#2a1720`, `#66535b` | Text, secondary text |
 | `--on-primary`, `--on-primary-soft` | `#fdf7f5`, `#dcc6cc` | Text on plum |
 | `--line`, `--line-strong` | `#e0d5d3`, `#8d7a81` | Dividers, form borders |
@@ -36,25 +32,25 @@ Butter is a background colour only; never use it for text on a light surface. Re
 
 ## Typography
 
-- **Display:** Hedvig Letters Serif 400, for headings and the wordmark. It has one weight, so don't set it bold.
-- **Body:** Figtree, 400 for text, 500 to 600 for labels and buttons.
+- **Headings and body:** Figtree. Headings are 400 with tight spacing, small headings 500, text 400, labels and buttons 500 to 600.
+- **Logo only:** Hedvig Letters Serif 400. It has one weight, so don't set it bold.
 - Both are downloaded at build time by `next/font` and served from the site itself.
-- `--h1` 40 to 72px, `--h2` 32 to 50px, `--h3` 22 to 26px, body 17px, small text 15px. Nothing is smaller than 14px.
+- `--h1` 44 to 80px (inner pages 38 to 68px), `--h2` 34 to 56px, `--h3` 22 to 26px, body 17px, small text 15px. Nothing is smaller than 14px.
 - Headings use sentence case and one colour.
 
 ## Spacing, shape and depth
 
 - Spacing steps `--s1` to `--s7`, plus `--section` (64 to 120px) between bands.
 - Content width 76rem with a fluid `--gutter`.
-- Radius: `--radius-sm` 12px, `--radius` 20px for cards, `--radius-lg` 32px for photos, `--radius-pill` for buttons. Full arches are kept for the hero and the "Why choose our clinic" portrait.
-- `--shadow-sm` for resting cards, `--shadow` for anything that floats.
+- Radius: `--radius-sm` 12px, `--radius` 18px for cards, `--radius-lg` 24 to 36px for panels and large photos, `--radius-pill` for buttons.
+- Cards have a thin `--line` border instead of a shadow. `--shadow` is for anything that floats.
 
 ## Shared classes
 
 | Class | Purpose |
 | --- | --- |
 | `.container`, `.section` | Page width and vertical rhythm |
-| `.tint`, `.dark` | Mist and plum bands |
+| `.tint`, `.dark` | Mist and plum panels |
 | `.btn`, `.btn-accent`, `.btn-outline` | Buttons; use `ButtonLink` for links |
 | `.card`, `.tag`, `.note` | Surface, small label, notice |
 | `.lead`, `.soft`, `.text-link` | Text styles |
@@ -71,7 +67,7 @@ Everything else is a CSS Module next to its component.
 
 - Neighbouring sections change both background and composition.
 - On phones the headline and booking button come before the hero photo.
-- Avoid a lone card on the last row: treatments are seven cards plus a "browse all" tile.
+- Avoid a lone card on the last row: the homepage has five category cards plus a "see all" tile.
 - Touch targets are at least 44px for controls.
 
 ## Photography

@@ -1,9 +1,10 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBand } from "@/components/CtaBand";
+import { ProcessSection } from "@/components/home/ProcessSection";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { SectionHeading } from "@/components/SectionHeading";
-import { clinic, process, reasons, sample } from "@/data/clinic";
+import { clinic, reasons, sample } from "@/data/clinic";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./about.module.css";
 
@@ -62,14 +63,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section dark">
-        <div className={`container ${styles.visit}`}>
-          <h2>What happens at a visit</h2>
-          <ol>
-            {process.map((p) => <li key={p.title}><h3>{p.title}</h3><p>{p.text}</p></li>)}
-          </ol>
-        </div>
-      </section>
+      <ProcessSection />
 
       <div className={styles.end}>
         <CtaBand title="Bring us your questions" text="Whether it's new, stubborn or simply puzzling, an examination is the best place to start." image="mirror" />

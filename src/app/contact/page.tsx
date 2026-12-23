@@ -18,7 +18,7 @@ export default function ContactPage() {
       <PageHero title="Get in touch" text="Call or message for the quickest reply, or use the form for general questions." crumbs={[{ label: "Contact" }]} />
       <section className="section">
         <div className={`container ${styles.layout}`}>
-          <div>
+          <div className={`tint ${styles.form}`}>
             <h2>Send a message</h2>
             <p className={`soft ${styles.text}`}>For anything urgent, don&apos;t wait for a reply. Call the clinic or your local emergency number.</p>
             <ContactForm />

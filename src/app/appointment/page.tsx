@@ -21,7 +21,7 @@ export default function AppointmentPage() {
       </PageHero>
       <section className="section">
         <div className={`container ${styles.layout}`}>
-          <div className={`card ${styles.form}`}><AppointmentForm /></div>
+          <div className={`tint ${styles.form}`}><AppointmentForm /></div>
           <aside className={styles.aside}>
             <section>
               <h2>What to bring</h2>

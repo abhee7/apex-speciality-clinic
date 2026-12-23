@@ -36,7 +36,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={post.title} text={post.excerpt} crumbs={[{ label: "Blog", href: "/blog" }, { label: post.topic }]}>
+      <PageHero overlap title={post.title} text={post.excerpt} crumbs={[{ label: "Blog", href: "/blog" }, { label: post.topic }]}>
         <p className="soft">{post.minutes} min read{sample.articles && ". Sample article, awaiting review by a dermatologist."}</p>
       </PageHero>
 

@@ -29,10 +29,10 @@ export default function TreatmentsPage() {
         </ul>
       </nav>
 
-      {categories.map((c) => {
+      {categories.map((c, i) => {
         const items = treatments.filter((t) => t.category === c.id);
         return (
-          <section key={c.id} id={c.id} className={`section ${styles.group}`} aria-labelledby={`${c.id}-title`}>
+          <section key={c.id} id={c.id} className={`section ${i % 2 ? "tint" : ""} ${styles.group}`} aria-labelledby={`${c.id}-title`}>
             <div className={`container ${items.length > 3 ? styles.split : ""}`}>
               <header className={styles.heading}>
                 <h2 id={`${c.id}-title`}>{c.name}</h2>
@@ -46,9 +46,7 @@ export default function TreatmentsPage() {
         );
       })}
 
-      <div className={styles.end}>
-        <CtaBand title="Not sure what you need?" text="Choose &quot;I'm not sure&quot; on the appointment form and describe what you've noticed." image="facial-exam" />
-      </div>
+      <CtaBand title="Not sure what you need?" text="Choose &quot;I'm not sure&quot; on the appointment form and describe what you've noticed." image="facial-exam" />
     </>
   );
 }

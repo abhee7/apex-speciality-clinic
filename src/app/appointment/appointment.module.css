@@ -1,5 +1,5 @@
 .layout { display: grid; gap: var(--s6); align-items: start; }
-.form { padding: clamp(1.25rem, 4vw, 3rem); }
+.form { padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--radius-lg); }
 .aside { display: grid; gap: var(--s5); }
 .aside h2 { margin-bottom: var(--s3); font-size: var(--h3); }
 .aside ul { display: grid; gap: var(--s2); }

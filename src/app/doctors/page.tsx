@@ -17,7 +17,7 @@ export default function DoctorsPage() {
       <PageHero title="The doctor looking after you" text="Every plan begins with time to examine, explain and answer questions." crumbs={[{ label: "Doctor" }]} />
       <section className="section">
         <div className={`container ${styles.list}`}>
-          {doctors.map((d) => <DoctorCard key={d.id} doctor={d} detailed />)}
+          {doctors.map((d) => <DoctorCard key={d.id} doctor={d} />)}
         </div>
       </section>
       <CtaBand title="Something you'd like checked?" text="Tell us about your concern and when you'd like to come in." image="consultation" />

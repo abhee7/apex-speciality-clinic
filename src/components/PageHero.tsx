@@ -11,13 +11,15 @@ type PageHeroProps = {
   crumbs: { label: string; href?: string }[];
   image?: ImageName;
   imageAlt?: string;
+  /** Leaves room at the bottom for the next block to overlap the panel. */
+  overlap?: boolean;
   children?: ReactNode;
 };
 
-export function PageHero({ title, text, crumbs, image, imageAlt = "", children }: PageHeroProps) {
+export function PageHero({ title, text, crumbs, image, imageAlt = "", overlap, children }: PageHeroProps) {
   return (
-    <section className="tint">
-      <div className={`container ${styles.inner} ${image ? styles.split : ""}`}>
+    <section className={`dark ${styles.hero} ${overlap ? styles.overlap : ""}`}>
+      <div className={`container ${styles.grid} ${image ? "" : overlap ? styles.single : styles.plain}`}>
         <div className={styles.copy}>
           <nav aria-label="Breadcrumb">
             <ol className={styles.crumbs}>
@@ -31,7 +33,9 @@ export function PageHero({ title, text, crumbs, image, imageAlt = "", children }
           {text && <p className="lead">{text}</p>}
           {children && <div className={styles.extra}>{children}</div>}
         </div>
-        {image && <Photo name={image} alt={imageAlt} priority sizes="(max-width: 850px) 100vw, 45vw" className={styles.photo} />}
+        {/* Echoes the logo: a filled circle and a ring, with the photo between them. */}
+        {image && <div className={styles.art}><Photo name={image} alt={imageAlt} priority sizes="(max-width: 899px) 92vw, 44vw" /></div>}
+        {!image && !overlap && <div className={styles.circles} aria-hidden="true" />}
       </div>
     </section>
   );

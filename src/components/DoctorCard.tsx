@@ -3,37 +3,23 @@ import { ButtonLink } from "./ButtonLink";
 import { Photo } from "./Photo";
 import styles from "./DoctorCard.module.css";
 
-type DoctorCardProps = {
-  doctor: Doctor;
-  /** Doctor page version: wider photo, plus any confirmed details. */
-  detailed?: boolean;
-};
-
-export function DoctorCard({ doctor, detailed = false }: DoctorCardProps) {
+/** Doctor page profile: a photo panel, plus any confirmed details. */
+export function DoctorCard({ doctor }: { doctor: Doctor }) {
   const facts = [
     { label: "Qualifications", value: doctor.qualifications },
     { label: "Registration", value: doctor.registration },
     { label: "Languages", value: doctor.languages },
   ].filter((f) => f.value);
 
-  // Keeps "Dr." on the same line as the first name.
-  const name = doctor.name.replace("Dr. ", "Dr.\u00a0");
-
   return (
-    <article className={styles.profile} id={detailed ? doctor.id : undefined}>
-      <div className={styles.frame} data-reveal>
-        <Photo
-          name={detailed ? doctor.photo : doctor.portrait}
-          alt={detailed ? doctor.photoAlt : `Portrait of ${doctor.name}`}
-          sizes="(max-width: 800px) 90vw, 500px"
-          className={styles.photo}
-        />
-      </div>
-      <div data-reveal>
-        <h2>{detailed ? name : `Meet ${name}`}</h2>
+    <article className={styles.profile} id={doctor.id}>
+      <Photo name={doctor.photo} alt={doctor.photoAlt} sizes="(max-width: 859px) 92vw, 42vw" />
+      <div className={styles.copy} data-reveal>
+        {/* The non-breaking space keeps "Dr." with the first name. */}
+        <h2>{doctor.name.replace("Dr. ", "Dr.\u00a0")}</h2>
         <p className={styles.focus}>{doctor.focus}</p>
-        <p className={styles.bio}>{doctor.bio}</p>
-        {detailed && (facts.length > 0 || doctor.interests.length > 0) && (
+        <p className="lead">{doctor.bio}</p>
+        {(facts.length > 0 || doctor.interests.length > 0) && (
           <dl className={styles.facts}>
             {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             {doctor.interests.length > 0 && (
@@ -44,10 +30,7 @@ export function DoctorCard({ doctor, detailed = false }: DoctorCardProps) {
             )}
           </dl>
         )}
-        <div className={styles.actions}>
-          <ButtonLink href="/appointment">Request an appointment</ButtonLink>
-          {!detailed && <ButtonLink href="/doctors" variant="outline" arrow={false}>View profile</ButtonLink>}
-        </div>
+        <div className={styles.actions}><ButtonLink href="/appointment">Request an appointment</ButtonLink></div>
       </div>
     </article>
   );

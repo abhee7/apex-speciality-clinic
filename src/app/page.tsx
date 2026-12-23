@@ -22,8 +22,7 @@ export const metadata = pageMetadata({
 
 export default function HomePage() {
   return (
-    // data-look switches on the new design tokens in globals.css.
-    <div data-look="next">
+    <>
       <HomeHero />
       <ConcernFinder concerns={concerns} />
       <TreatmentsSection />
@@ -37,6 +36,6 @@ export default function HomePage() {
       <BlogSection />
       <LocationSection />
       <ContactSection />
-    </div>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 .list { border-top: 1px solid var(--line); }
 .item { border-bottom: 1px solid var(--line); }
-.item h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+.item h3 { font-family: var(--font-body); font-size: var(--text-lg); line-height: 1.35; }
 .item button { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); width: 100%; min-height: 4.25rem; padding-block: var(--s3); text-align: start; font-weight: inherit; }
 .item button:hover { color: var(--secondary); }
 .icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--bg-deep); color: var(--primary); transition: transform 0.35s var(--ease), background-color 0.35s; }

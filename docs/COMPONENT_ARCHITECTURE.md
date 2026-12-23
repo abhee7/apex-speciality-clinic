@@ -15,10 +15,10 @@ src/lib          metadata, validation, demo form logic, scroll lock
 | Component | Purpose | Client |
 | --- | --- | --- |
 | `Header`, `MobileNav`, `Footer`, `FloatingActions` | Site shell, WhatsApp button, plus back-to-top from 900px | see files |
-| `home/*` | Homepage sections. `ConcernFinder` shows treatments for a chosen concern, from `data/concerns.ts` | only `ConcernFinder` |
-| `PageHero` | Inner page header with breadcrumb and optional photo | no |
+| `home/*` | Homepage sections. `ConcernFinder` shows treatments for a chosen concern, from `data/concerns.ts`. `ProcessSection` is also used on the about page | only `ConcernFinder` |
+| `PageHero` | Plum top panel of every inner page, with breadcrumb and optional photo. `overlap` lets the next block sit over its lower edge (articles) | no |
 | `SectionHeading`, `ButtonLink`, `Icon`, `Photo` | Primitives | no |
-| `TreatmentCard`, `DoctorCard`, `BlogCard` | Content cards. `DoctorCard` is a large feature for one doctor; `detailed` adds confirmed facts on the doctor page | no |
+| `TreatmentCard`, `DoctorCard`, `BlogCard` | Content cards. `DoctorCard` is the doctor page profile, with any confirmed facts | no |
 | `CtaBand` | Closing call to action | no |
 | `ContactCard`, `MapPanel` | Contact details; live Google map with address and directions | no |
 | `GalleryGrid`, `GalleryCard` | Filter, grid and lightbox | yes |
@@ -33,7 +33,7 @@ src/lib          metadata, validation, demo form logic, scroll lock
 - **Lightbox:** a native `<dialog>` opened with `showModal()`, so the browser handles the focus trap, Escape and returning focus.
 - **Comparison slider:** a real range input covers the image, which gives mouse, touch and keyboard support. Without a `before` photo in `gallery.ts`, both sides show the same image and the slider is labelled as a demo.
 - **Open dialogs:** `useScrollLock` keeps the page behind the mobile menu and lightbox still.
-- **New look:** `data-look="next"` on a page switches on the new design tokens in `globals.css`. `Header` floats on the homepage only.
+- **Page tops:** the header floats over the page, so every page must start with `HomeHero` or `PageHero`, which run behind it.
 - **Submit buttons:** disabled until the scripts load, so the browser can't put typed details in the address.
 - **Notices:** the `sample` flags in `clinic.ts` each control their own warnings. `clinic.isLive` only controls search engine access.
 - **Accordion:** answers are always in the HTML. Closed panels are `inert`.

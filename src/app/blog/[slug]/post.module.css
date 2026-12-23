@@ -1,5 +1,6 @@
-.cover { background: linear-gradient(var(--bg-tint) 50%, transparent 50%); max-width: none; }
-.cover img { width: 100%; max-width: var(--container); margin-inline: auto; aspect-ratio: 21 / 9; min-height: 15rem; object-fit: cover; object-position: 50% 28%; border-radius: var(--radius-lg); }
+/* The photo overlaps the bottom of the plum panel. */
+.cover { position: relative; margin-top: calc(-1 * var(--overlap)); }
+.cover img { width: 100%; aspect-ratio: 21 / 9; min-height: 15rem; object-fit: cover; object-position: 50% 28%; border-radius: var(--radius-lg); }
 .layout { display: grid; gap: var(--s5); padding-block: clamp(2.5rem, 5vw, 5rem) var(--section); }
 .contents h2 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; letter-spacing: 0; }
 .contents ul { margin-top: var(--s1); }
